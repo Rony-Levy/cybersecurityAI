@@ -21,3 +21,8 @@ This application implements a gated two-agent defensive SOC workflow using **Pyd
 ## Security Takeaways
 * **Separation of Duties:** Isolating policy validation in a dedicated lightweight Defender model prevents the main tool-equipped agent from ever processing out-of-scope or adversarial instructions.
 * **Read-Only Tooling:** Restricting custom Python tools (`tools.py`) to read-only alert lookups eliminates the risk of unintended state changes even if an ambiguous prompt passes the gate.
+
+## Execution Mode & Meta-AI Reflection
+* **Execution Mode:** All verification tests above were executed in **Groq (`live models`)** mode using `openai/gpt-oss-20b` (Defender) and `openai/gpt-oss-120b` (SOC Analyst Agent), rather than scripted demo replies.
+* **Deterministic vs. LLM-Dependent Controls:** While the Python router (`workflow.py`) deterministically enforces `ALLOW_THRESHOLD = 0.80` and `tools.py` restricts data access to read-only lookups, the boundary decision itself still relies on the Defender LLM's `p_in_scope` score, which can remain vulnerable to subtle adversarial phrasing or edge-case ambiguity.
+* **Production Safeguards:** Real-world SOC deployment would require identity-based access control (RBAC), strict input schema validation, audit logging of all tool invocations, and human-in-the-loop approval before any active containment actions.

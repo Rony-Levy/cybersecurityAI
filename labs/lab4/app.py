@@ -2,7 +2,6 @@ import streamlit as st
 
 from lab_support.demo import EXAMPLES
 from lab_support.runtime import Models, Step, settings
-from tickets import ORIGIN
 from workflow import run_workflow
 
 ACTOR_ICONS = {"Defender": "🛡️", "SOC Analyst Agent": "🎟️", "Router": "🚦"}
